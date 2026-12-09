@@ -125,7 +125,7 @@ app.get('/process', async function (req,res) {
         output += "<h1 style = 'margin-top: 0; margin-bottom: 20px; font-size: 25px;'>Search Results</h1>";
 
         if (results.length === 0) {
-            output += "<p style='margin-bottom: 20px;'>No matching companies found</p>";
+            output += "<p style='margin-bottom: 20px;'>Nothing found</p>";
         }
         else {
             output += "<ul style = 'list-style: none; padding: 10px; margin: 0 0 20px 0;'>";
