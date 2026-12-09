@@ -20,6 +20,56 @@ app.get('/', function (req,res) {
     <html>
     <head>
         <title>Stock Ticker Form</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 40px 16px;
+                background-color: #f7f7f7;
+            }
+
+            main {
+                max-width: 480px;
+                margin: 0 auto;
+                padding: 28px;
+                background-color: #ffffff;
+                border: 1px solid #dddddd;
+                text-align: center;
+            }
+
+            label[for="input"] {
+                display: block;
+                margin-bottom: 8px;
+            }
+
+            input[type="text"] {
+                width: 100%;
+                padding: 10px 12px;
+                margin-bottom: 16px;
+                border: 1px solid #bbbbbb;
+                box-sizing: border-box;
+                font-size: 16px;
+            }
+
+            .radio-group {
+                margin-bottom: 20px;
+            }
+
+            .radio-group label {
+                margin-right: 14px;
+                cursor: pointer;
+            }
+
+            button[type="submit"] {
+                background-color: #2563eb;
+                color: #ffffff;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 24px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+        </style>
     </head>
 
     <body>
@@ -29,7 +79,7 @@ app.get('/', function (req,res) {
                 <input type = "text" id = "input" name ="inputText">
 
                 <!---- Radio buttons ---->
-                <div>
+                <div class = "radio-group">
                     <input type = "radio" id = "typeCompany" name = "inputType" value = "company">
                     <label for = "typeCompany" >Company</label>
                     <input type = "radio" id = "typeTicker" name = "inputType" value = "ticker">
