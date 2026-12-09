@@ -22,7 +22,6 @@ app.get('/', function (req,res) {
         <title>Stock Ticker Form</title>
         <style>
             body {
-                font-family: Arial, sans-serif;
                 margin: 0;
                 padding: 40px 16px;
                 background-color: #f7f7f7;
@@ -62,7 +61,6 @@ app.get('/', function (req,res) {
 
             button[type="submit"] {
                 background-color: #2563eb;
-                color: #ffffff;
                 border: none;
                 border-radius: 6px;
                 padding: 10px 24px;
@@ -120,17 +118,19 @@ app.get('/process', async function (req,res) {
         }
 
         // then display on webpage
-        let output = "<!DOCTYPE html><html><head><title>Results</title></head><body>";
-        output += "<h1>Search Results</h1>";
+        let output = "<!DOCTYPE html><html><head><title>Results</title></head>";
+        output += "<body style = 'margin: 0; padding: 40px 16px; background-color: #f7f7f7;'>";
+        output += "<main style = 'max-width: 480px; margin: 0 auto; padding: 28px; background-color: #ffffff; border: 1px solid #dddddd; text-align: center;'>;
+        output += "<h1 style = 'margin-top: 0; margin-bottom: 20px; font-size: 25px;'>Search Results</h1>";
 
         if (results.length === 0) {
-            output += "<p>No matching companies found</p>";
+            output += "<p style='margin-bottom: 20px;'>No matching companies found</p>";
         }
         else {
-            output += "<ul style = 'list-style: none; padding: 10px; margin: 0;'>";
+            output += "<ul style = 'list-style: none; padding: 10px; margin: 0 0 20px 0;'>";
             for (let i = 0; i < results.length; i++) {
                 output +=
-                    "<li style = 'display: inline-block; margin-right: 15px;' >" + 
+                    "<li style = 'display: inline-block; margin-right: 15px;font-size: 16px;' >" + 
                     results[i].company +
                     " | Ticker: " + 
                     results[i].ticker + 
@@ -141,7 +141,8 @@ app.get('/process', async function (req,res) {
             output += "</ul>";
         }
 
-        output += "<br><a href = '/'>Search Again</a></body></html>";
+        output += "<br><a href = '/' style = 'background-color: #2563eb; border: none; border-radius: 6px; padding: 10px 24px; font-size: 16px;'>Search Again</a>";
+        output += "</body></html>";
         res.send(output);
 
     } catch (err) {
