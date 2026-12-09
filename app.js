@@ -1,0 +1,114 @@
+var express = require('express');
+var app = express();
+const { MongoClient } = require('mongodb');
+const connString = "mongodb+srv://allanadenisedayao_db_user:stockTicking00@part1.z2vpf6b.mongodb.net/";
+const client = new MongoClient(connString);
+let collection;
+
+// connect to mongo
+async function connectDB() {
+    await client.connect();
+    const db = client.db("Stock");
+    collection = db.collection("PublicCompanies");
+    console.log("Connected to db");
+}
+
+// show form in html
+app.get('/', function (req,res) {
+    res.send(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Stock Ticker Form</title>
+    </head>
+
+    <body>
+        <main>
+            <form action = "/process" method = "GET">
+                <label for = "input">Company Name or Stock Ticker: </label>
+                <input type = "text" id = "input" name ="inputText">
+
+                <!---- Radio buttons ---->
+                <div>
+                    <input type = "radio" id = "typeCompany" name = "inputType" value = "company">
+                    <label for = "typeCompany" >Company</label>
+                    <input type = "radio" id = "typeTicker" name = "inputType" value = "ticker">
+                    <label for = "typeTicker" >Stock Ticker</label>
+                </div>
+
+                <button type = "submit">Search</button>
+            </form>
+        </main>
+    </body>
+    </html>
+    `);
+});
+
+// process the form
+app.get('/process', async function (req,res) {
+
+    try{
+        const searchName = (req.query.inputText || "").trim();
+        const searchType = (req.query.inputType);
+
+        // find corresponding search data in the db
+        let query = {};
+        if (searchType == "ticker") {
+            query = { ticker: searchName };
+        }
+        else {
+            query = { company: searchName };
+        }
+
+        // display in console
+        const results = await collection.find(query).toArray();
+        for (let i = 0; i < results.length; i++) {
+
+            console.log(
+                results[i].company + " | " + results[i].ticker + " | " + results[i].price
+            );
+        }
+
+        // then display on webpage
+        let output = "<!DOCTYPE html><html><head><title>Results</title></head><body>";
+        output += "<h1>Search Results</h1>";
+
+        if (results.length === 0) {
+            output += "<p>No matching companies found</p>";
+        }
+        else {
+            output += "<ul style = 'list-style: none; padding: 10px; margin: 0;'>";
+            for (let i = 0; i < results.length; i++) {
+                output +=
+                    "<li style = 'display: inline-block; margin-right: 15px;' >" + 
+                    results[i].company +
+                    " | Ticker: " + 
+                    results[i].ticker + 
+                    " | Price: $" + 
+                    results[i].price +
+                    "</li>"
+            }
+            output += "</ul>";
+        }
+
+        output += "<br><a href = '/'>Search Again</a></body></html>";
+        res.send(output);
+
+    } catch (err) {
+        console.log("Error: " + err);
+        res.send("Error processing request");
+    } 
+});
+
+// connect to db and start server
+connectDB().then(function () {
+    var port = process.env.PORT || 8080;
+    app.listen(port, function() {
+        console.log("Running on port " + port);
+    });
+}).catch(function (err) {
+    console.log("Connection error: " + err);
+});
+
+
+
