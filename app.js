@@ -120,7 +120,7 @@ app.get('/process', async function (req,res) {
         // then display on webpage
         let output = "<!DOCTYPE html><html><head><title>Results</title></head>";
         output += "<body style = 'margin: 0; padding: 40px 16px; background-color: #f7f7f7;'>";
-        output += "<main style = 'max-width: 480px; margin: 0 auto; padding: 28px; background-color: #ffffff; border: 1px solid #dddddd; text-align: center;'>;
+        output += "<main style = 'max-width: 480px; margin: 0 auto; padding: 28px; background-color: #ffffff; border: 1px solid #dddddd; text-align: center;'>";
         output += "<h1 style = 'margin-top: 0; margin-bottom: 20px; font-size: 25px;'>Search Results</h1>";
 
         if (results.length === 0) {
