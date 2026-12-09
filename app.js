@@ -61,6 +61,7 @@ app.get('/', function (req,res) {
 
             button[type="submit"] {
                 background-color: #2563eb;
+                color: #ffffff;
                 border: none;
                 border-radius: 6px;
                 padding: 10px 24px;
@@ -141,7 +142,7 @@ app.get('/process', async function (req,res) {
             output += "</ul>";
         }
 
-        output += "<br><a href = '/' style = 'background-color: #2563eb; border: none; border-radius: 6px; padding: 10px 24px; font-size: 16px;'>Search Again</a>";
+        output += "<br><a href = '/' style = 'background-color: #2563eb; color: #ffffff; text-decoration: none; border: none; border-radius: 6px; padding: 10px 24px; font-size: 16px;'>Search Again</a>";
         output += "</body></html>";
         res.send(output);
 
